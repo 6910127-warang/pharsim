@@ -67,10 +67,9 @@ export function Student({ mood = 'neutral', ...rest }) {
       <circle cx="40" cy="192" r="10" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
       <circle cx="120" cy="192" r="10" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
       <rect x="66" y="98" width="28" height="26" rx="8" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
+      <path d="M32 60 C28 40 44 14 80 14 C116 14 132 40 128 60 L128 92 C128 102 122 106 114 104 L112 70 L48 70 L46 104 C38 106 32 102 32 92z" fill={HAIR} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
       <circle cx="80" cy="66" r="44" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
-      <path d="M36 62 C36 28 60 16 80 16 C100 16 124 28 124 62 C118 50 104 40 80 40 C56 40 42 50 36 62z" fill={HAIR} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M36 62 C34 80 38 96 44 104 C40 86 44 74 50 64z" fill={HAIR} />
-      <path d="M124 62 C126 80 122 96 116 104 C120 86 116 74 110 64z" fill={HAIR} />
+      <path d="M36 58 C36 28 56 16 80 16 C104 16 124 28 124 58 C118 50 112 46 106 50 C100 54 94 44 86 46 C80 48 74 44 66 48 C58 52 52 44 46 50 C42 54 38 56 36 58z" fill={HAIR} stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
       <Face mood={mood} x={80} y={70} />
     </Base>
   );
@@ -90,12 +89,11 @@ export function Preceptor({ mood = 'neutral', ...rest }) {
       <circle cx="120" cy="192" r="10" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
       <rect x="66" y="98" width="28" height="26" rx="8" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
       <circle cx="80" cy="66" r="44" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
-      <path d="M36 60 C36 26 58 14 80 14 C102 14 124 26 124 60 C112 44 96 38 80 38 C64 38 48 44 36 60z" fill="#5a3b2e" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
-      <path d="M110 44 C122 52 126 70 120 86 L124 60z" fill="#5a3b2e" />
+      <path d="M36 58 C36 26 58 14 80 14 C102 14 124 26 124 58 C118 46 108 40 98 42 C90 44 82 40 72 42 C60 44 48 44 36 58z" fill="#5a3b2e" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
       <g fill="none" stroke="var(--ink)" strokeWidth="3">
-        <circle cx="64" cy="70" r="13" />
-        <circle cx="96" cy="70" r="13" />
-        <path d="M77 70 h6 M51 68 l-10 -4 M109 68 l10 -4" />
+        <circle cx="65" cy="70" r="13" fill="rgba(168,220,255,0.25)" />
+        <circle cx="95" cy="70" r="13" fill="rgba(168,220,255,0.25)" />
+        <path d="M78 68 h4" />
       </g>
       <Face mood={mood} x={80} y={70} />
     </Base>
@@ -128,16 +126,21 @@ export function Patient({ mood = 'neutral', ...rest }) {
     <Base {...rest}>
       <ellipse cx="80" cy="212" rx="46" ry="7" fill="rgba(43,45,66,0.12)" />
       <path d="M48 120 h64 a18 18 0 0 1 18 18 v70 H30 v-70 a18 18 0 0 1 18 -18z" fill="var(--mint)" stroke="var(--ink)" strokeWidth="3" />
-      <g fill="none" stroke="var(--ink)" strokeWidth="2" opacity="0.5">
-        <path d="M50 150 h60 M50 170 h60 M50 190 h60" />
+      <path d="M66 120 L80 136 L94 120" fill="#fff" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+      <g fill="none" stroke="var(--ink)" strokeWidth="2" opacity="0.35">
+        <path d="M50 160 h60 M50 180 h60" />
       </g>
       <rect x="28" y="130" width="24" height="60" rx="12" fill="var(--mint)" stroke="var(--ink)" strokeWidth="3" />
       <rect x="108" y="130" width="24" height="60" rx="12" fill="var(--mint)" stroke="var(--ink)" strokeWidth="3" />
       <circle cx="40" cy="192" r="10" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
       <circle cx="120" cy="192" r="10" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
       <rect x="66" y="98" width="28" height="26" rx="8" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
+      <circle cx="80" cy="22" r="14" fill="#cfcac3" stroke="var(--ink)" strokeWidth="3" />
+      <path d="M32 76 C26 48 42 22 64 24 L58 84z" fill="#cfcac3" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M128 76 C134 48 118 22 96 24 L102 84z" fill="#cfcac3" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
       <circle cx="80" cy="66" r="44" fill={SKIN} stroke="var(--ink)" strokeWidth="3" />
-      <path d="M38 58 C40 30 60 18 80 18 C100 18 120 30 122 58 C112 48 96 44 80 44 C64 44 48 48 38 58z" fill="#d7d2cb" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M36 58 C36 28 56 18 80 18 C104 18 124 28 124 58 C116 48 104 44 92 46 C84 48 76 44 66 46 C54 48 44 50 36 58z" fill="#cfcac3" stroke="var(--ink)" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M80 20 C78 30 76 38 79 46" fill="none" stroke="var(--ink)" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
       <Face mood={mood} x={80} y={70} />
     </Base>
   );
