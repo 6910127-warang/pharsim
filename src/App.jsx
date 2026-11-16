@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import './App.css';
 
 import { createInitialState } from './state/gameState';
-import { advanceShift, isGameOver } from './engine/timeEngine';
+import { advanceShift, isGameOver, TOTAL_DAYS } from './engine/timeEngine';
 import { selectEvent } from './engine/eventSelector';
 import { resolveChoice } from './engine/choiceResolver';
 import { saveGame, loadGame, clearSave } from './engine/saveSystem';
@@ -14,6 +14,7 @@ import ethicsScenarios from './data/scenarios/ethics.json';
 
 import ShiftScreen from './components/ShiftScreen';
 import ReportCard from './components/ReportCard';
+import { Student, Preceptor, Nurse, Patient } from './components/Characters';
 
 const ALL_SCENARIOS = [
   ...onboardingScenarios,
@@ -26,6 +27,64 @@ function pickEventForState(state) {
   return selectEvent(ALL_SCENARIOS, state);
 }
 
+function StartScreen({ onStart }) {
+  const [name, setName] = useState('');
+
+  function submit(e) {
+    e.preventDefault();
+    onStart(name.trim() || 'นักศึกษาฝึกงาน');
+  }
+
+  return (
+    <div className="start-screen">
+      <div className="start-pills" aria-hidden="true">
+        {Array.from({ length: 8 }, (_, i) => (
+          <span key={i} className="pill" style={{ left: `${8 + i * 12}%`, animationDelay: `${i * 0.4}s` }} />
+        ))}
+      </div>
+
+      <div className="start-cast">
+        <div className="start-cast-item" style={{ animationDelay: '0s' }}>
+          <Nurse mood="happy" />
+        </div>
+        <div className="start-cast-item start-cast-item--hero" style={{ animationDelay: '0.2s' }}>
+          <Student mood="happy" />
+        </div>
+        <div className="start-cast-item" style={{ animationDelay: '0.4s' }}>
+          <Preceptor mood="happy" />
+        </div>
+        <div className="start-cast-item" style={{ animationDelay: '0.6s' }}>
+          <Patient mood="happy" />
+        </div>
+      </div>
+
+      <form className="start-card" onSubmit={submit}>
+        <span className="stat-badge">💊 เกมจำลองสถานการณ์</span>
+        <h1>นักศึกษาฝึกงาน<br />เภสัชกรรม</h1>
+        <p className="start-sub">รพ.เชียงรายประชานุเคราะห์ · ฝึกงาน {TOTAL_DAYS} วัน</p>
+        <p className="start-desc">
+          ตัดสินใจในสถานการณ์จริงจากระเบียบ ข้อตกลง และอุบัติการณ์ที่เคยเกิดขึ้น
+          แล้วดูว่าคุณจะเติบโตเป็นเภสัชกรแบบไหน
+        </p>
+        <label className="start-field">
+          <span>ชื่อของคุณ</span>
+          <input
+            type="text"
+            placeholder="เช่น น้องมิ้นต์"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            maxLength={30}
+            autoFocus
+          />
+        </label>
+        <button type="submit" className="btn btn--primary btn--big">
+          เริ่มฝึกงาน →
+        </button>
+      </form>
+    </div>
+  );
+}
+
 export default function App() {
   const savedGame = useMemo(() => loadGame(), []);
 
@@ -33,10 +92,8 @@ export default function App() {
   const [currentEvent, setCurrentEvent] = useState(() =>
     savedGame ? pickEventForState(savedGame) : null
   );
-  const [playerNameInput, setPlayerNameInput] = useState('');
 
-  function handleStart() {
-    const name = playerNameInput.trim() || 'นักศึกษาฝึกงาน';
+  function handleStart(name) {
     const initialState = createInitialState(name);
     setGameState(initialState);
     setCurrentEvent(pickEventForState(initialState));
@@ -61,23 +118,10 @@ export default function App() {
     clearSave();
     setGameState(null);
     setCurrentEvent(null);
-    setPlayerNameInput('');
   }
 
   if (!gameState) {
-    return (
-      <div className="start-screen">
-        <h1>นักศึกษาฝึกงานเภสัชกรรม</h1>
-        <p>รพ.เชียงรายประชานุเคราะห์</p>
-        <input
-          type="text"
-          placeholder="ชื่อผู้เล่น"
-          value={playerNameInput}
-          onChange={(e) => setPlayerNameInput(e.target.value)}
-        />
-        <button onClick={handleStart}>เริ่มฝึกงาน</button>
-      </div>
-    );
+    return <StartScreen onStart={handleStart} />;
   }
 
   if (isGameOver(gameState)) {
