@@ -114,6 +114,7 @@ function setupDashboard() {
     dash.newChart()
       .setChartType(Charts.ChartType.BAR)
       .addRange(dash.getRange('A7:B12'))
+      .setNumHeaders(1)
       .setOption('title', 'ค่าเฉลี่ยสมรรถนะของนักศึกษา')
       .setOption('legend', { position: 'none' })
       .setOption('hAxis', { viewWindow: { min: 0, max: 100 } })

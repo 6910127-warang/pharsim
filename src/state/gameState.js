@@ -17,6 +17,7 @@ export function createInitialState(playerName) {
       nurseTeam: 50,
       patients: 50,
     },
+    tally: { stats: {}, relationships: {} },
     flags: {},
     log: [],
   };
