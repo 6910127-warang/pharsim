@@ -158,6 +158,12 @@
   max-width: 400px;
 }
 
+.start-privacy {
+  max-width: 340px;
+  font-size: 0.78em;
+  color: var(--ink-soft);
+}
+
 .start-field {
   display: flex;
   flex-direction: column;

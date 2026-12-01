@@ -1,5 +1,6 @@
 export function createInitialState(playerName) {
   return {
+    playerId: crypto.randomUUID().slice(0, 8),
     playerName,
     day: 1,
     shift: 'morning',

@@ -6,6 +6,7 @@ import { advanceShift, isGameOver, TOTAL_DAYS } from './engine/timeEngine';
 import { selectEvent } from './engine/eventSelector';
 import { resolveChoice } from './engine/choiceResolver';
 import { saveGame, loadGame, clearSave } from './engine/saveSystem';
+import { sendResponse, TELEMETRY_ENABLED } from './engine/telemetry';
 
 import onboardingScenarios from './data/scenarios/onboarding.json';
 import regulationScenarios from './data/scenarios/regulations.json';
@@ -80,6 +81,11 @@ function StartScreen({ onStart }) {
         <button type="submit" className="btn btn--primary btn--big">
           เริ่มฝึกงาน →
         </button>
+        {TELEMETRY_ENABLED && (
+          <p className="start-privacy">
+            🔒 ผลการตัดสินใจจะถูกส่งแบบไม่ระบุชื่อ (ไม่เก็บชื่อของคุณ) เพื่อสรุปภาพรวมการเรียนรู้ของกลุ่ม
+          </p>
+        )}
       </form>
     </div>
   );
@@ -104,6 +110,7 @@ export default function App() {
     const updatedState = resolveChoice(gameState, currentEvent, choice);
     setGameState(updatedState);
     saveGame(updatedState);
+    sendResponse(updatedState, currentEvent, choice);
     setCurrentEvent(null);
   }
 
